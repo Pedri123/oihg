@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103f79">
+  <meta name="description" content="Estimate UAE company formation costs. Compare Mainland and Free Zone setup, visas, office options and additional services.">
+  <title>UAE Company Setup Cost Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Settle UAE home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>settle<span class="brand-light">uae</span></span>
+    </a>
+    <a class="top-link" href="#calculator">Plan your setup <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-inner">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR BUSINESS, BUILT IN THE UAE</div>
+        <h1 id="page-title">Make your next move<br><span>with clarity.</span></h1>
+        <p>Get a clear, flexible estimate for setting up your company in the UAE. Choose your setup, tailor your requirements and see the costs add up.</p>
+        <div class="hero-note"><span aria-hidden="true">✓</span> A helpful starting point. No surprises, just the numbers.</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-sun"></div><div class="art-building building-one"><i></i><i></i><i></i></div>
+        <div class="art-building building-two"><i></i><i></i><i></i><i></i></div>
+        <div class="art-building building-three"><i></i><i></i><i></i></div>
+        <div class="art-ground"></div>
+      </div>
+    </section>
+
+    <section class="calculator-wrap" id="calculator" aria-label="Company formation calculator">
+      <div class="section-heading">
+        <div><p class="section-kicker">YOUR ESTIMATE</p><h2>Build your setup</h2></div>
+        <button class="text-button" id="reset-button" type="button">Reset selections</button>
+      </div>
+
+      <div class="calculator-grid">
+        <div class="form-column">
+          <section class="form-card" aria-labelledby="jurisdiction-heading">
+            <div class="card-heading"><span class="step-number">01</span><div><h3 id="jurisdiction-heading">Choose your jurisdiction</h3><p>Where would you like to establish your business?</p></div></div>
+            <div class="choice-grid jurisdiction-options">
+              <label class="choice-card selected" data-choice="mainland">
+                <input type="radio" name="jurisdiction" value="mainland" checked>
+                <span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V8l6-4 6 4v12M9 10h.01M15 10h.01M9 14h.01M15 14h.01M11 20v-3h2v3"/></svg></span>
+                <span class="choice-content"><strong>Mainland</strong><small>Trade across the UAE and internationally</small></span>
+                <span class="radio-indicator" aria-hidden="true"></span>
+              </label>
+              <label class="choice-card" data-choice="freezone">
+                <input type="radio" name="jurisdiction" value="freezone">
+                <span class="choice-icon green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V8l6-4 6 4v12M9 10h.01M15 10h.01M9 14h.01M15 14h.01M11 20v-3h2v3"/></svg></span>
+                <span class="choice-content"><strong>Free Zone</strong><small>Enjoy zone-specific benefits and flexibility</small></span>
+                <span class="radio-indicator" aria-hidden="true"></span>
+              </label>
+            </div>
+          </section>
+
+          <section class="form-card" aria-labelledby="visa-heading">
+            <div class="card-heading"><span class="step-number">02</span><div><h3 id="visa-heading">How many visas do you need?</h3><p>Includes an estimated visa processing cost per person.</p></div></div>
+            <div class="visa-control">
+              <div><label class="field-label" for="visa-count">Number of visas</label><span class="field-hint">Adjust to match your team</span></div>
+              <div class="stepper" aria-label="Visa quantity selector">
+                <button type="button" class="stepper-button" id="visa-minus" aria-label="Remove one visa">−</button>
+                <input id="visa-count" type="number" min="0" max="20" value="2" inputmode="numeric" aria-label="Number of visas">
+                <button type="button" class="stepper-button" id="visa-plus" aria-label="Add one visa">+</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-card" aria-labelledby="office-heading">
+            <div class="card-heading"><span class="step-number">03</span><div><h3 id="office-heading">Select an office solution</h3><p>Choose the workspace that fits your business.</p></div></div>
+            <div class="office-list">
+              <label class="office-option selected"><input type="radio" name="office" value="none" checked><span class="custom-radio"></span><span class="office-copy"><strong>No office for now</strong><small>Not required or arranged separately</small></span><span class="office-price" data-office-price="none">AED 0</span></label>
+              <label class="office-option"><input type="radio" name="office" value="flexi"><span class="custom-radio"></span><span class="office-copy"><strong>Flexi desk</strong><small>Shared workspace, annual estimate</small></span><span class="office-price" data-office-price="flexi">AED 5,000</span></label>
+              <label class="office-option"><input type="radio" name="office" value="shared"><span class="custom-radio"></span><span class="office-copy"><strong>Shared office</strong><small>Dedicated workspace, annual estimate</small></span><span class="office-price" data-office-price="shared">AED 10,000</span></label>
+              <label class="office-option"><input type="radio" name="office" value="private"><span class="custom-radio"></span><span class="office-copy"><strong>Private office</strong><small>Private space, annual estimate</small></span><span class="office-price" data-office-price="private">AED 25,000</span></label>
+            </div>
+          </section>
+
+          <section class="form-card" aria-labelledby="services-heading">
+            <div class="card-heading"><span class="step-number">04</span><div><h3 id="services-heading">Add optional services</h3><p>Tick any extras you'd like included in your estimate.</p></div></div>
+            <div class="service-list">
+              <label class="service-option"><input type="checkbox" name="service" value="establishment"><span class="checkmark"></span><span class="service-copy"><strong>Establishment / immigration card</strong><small>Company immigration file setup</small></span><span class="service-price" data-service-price="establishment">AED 2,000</span></label>
+              <label class="service-option"><input type="checkbox" name="service" value="name"><span class="checkmark"></span><span class="service-copy"><strong>Trade name reservation</strong><small>Company name application and reservation</small></span><span class="service-price" data-service-price="name">AED 700</span></label>
+              <label class="service-option"><input type="checkbox" name="service" value="documents"><span class="checkmark"></span><span class="service-copy"><strong>Legal documents assistance</strong><small>Guidance with formation documents</small></span><span class="service-price" data-service-price="documents">AED 1,500</span></label>
+              <label class="service-option"><input type="checkbox" name="service" value="banking"><span class="checkmark"></span><span class="service-copy"><strong>Business banking assistance</strong><small>Support preparing your application</small></span><span class="service-price" data-service-price="banking">AED 2,500</span></label>
+            </div>
+          </section>
+
+          <details class="price-editor" id="price-editor">
+            <summary><span class="edit-icon" aria-hidden="true">✎</span><span><strong>Customize sample prices</strong><small>Adjust the estimates to suit your provider</small></span><span class="summary-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="price-editor-body">
+              <p class="editor-note">All amounts are editable sample prices in AED. Your changes are saved in this browser.</p>
+              <div class="price-input-grid">
+                <label>Mainland license <span class="price-input-wrap"><span>AED</span><input type="number" min="0" step="100" data-price="mainland" aria-label="Mainland license sample price"></span></label>
+                <label>Free Zone license <span class="price-input-wrap"><span>AED</span><input type="number" min="0" step="100" data-price="freezone" aria-label="Free Zone license sample price"></span></label>
+                <label>Visa per person <span class="price-input-wrap"><span>AED</span><input type="number" min="0" step="100" data-price="visa" aria-label="Visa sample price"></span></label>
+                <label>Flexi desk <span class="price-input-wrap"><span>AED</span><input type="number" min="0" step="100" data-price="flexi" aria-label="Flexi desk sample price"></span></label>
+                <label>Shared office <span class="price-input-wrap"><span>AED</span><input type="number" min="0" step="100" data-price="shared" aria-label="Shared office sample price"></span></label>
+                <label>Private office <span class="price-input-wrap"><span>AED</span><input type="number" min="0" step="100" data-price="private" aria-label="Private office sample price"></span></label>
+                <label>Establishment card <span class="price-input-wrap"><span>AED</span><input type="number" min="0" step="100" data-price="establishment" aria-label="Establishment card sample price"></span></label>
+                <label>Trade name reservation <span class="price-input-wrap"><span>AED</span><input type="number" min="0" step="100" data-price="name" aria-label="Trade name sample price"></span></label>
+                <label>Legal documents <span class="price-input-wrap"><span>AED</span><input type="number" min="0" step="100" data-price="documents" aria-label="Legal documents sample price"></span></label>
+                <label>Banking assistance <span class="price-input-wrap"><span>AED</span><input type="number" min="0" step="100" data-price="banking" aria-label="Banking assistance sample price"></span></label>
+              </div>
+              <button type="button" class="text-button restore-prices" id="restore-prices">Restore sample prices</button>
+            </div>
+          </details>
+        </div>
+
+        <aside class="estimate-card" aria-labelledby="estimate-heading">
+          <div class="estimate-top"><div class="estimate-label"><span class="live-dot"></span> LIVE ESTIMATE</div><div class="estimate-mark" aria-hidden="true">AED</div></div>
+          <h2 id="estimate-heading">Your estimated<br>investment</h2>
+          <p class="estimate-intro">A tailored estimate for your UAE company setup.</p>
+          <div class="total-amount" aria-live="polite" aria-atomic="true"><span class="currency">AED</span><span id="total-amount">29,200</span></div>
+          <p class="estimate-caption">Estimated total <span>·</span> one-time &amp; annual costs</p>
+          <div class="estimate-divider"></div>
+          <h3 class="breakdown-title">Cost breakdown</h3>
+          <div class="breakdown-list" id="breakdown" aria-live="polite"></div>
+          <div class="estimate-footer"><span class="info-icon" aria-hidden="true">i</span><p>These are sample estimates, not a formal quote. Actual costs vary by emirate, activity, authority and provider. Office and visa requirements may differ.</p></div>
+          <button type="button" class="print-button" id="print-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7zM17 11h.01"/></svg> Print estimate</button>
+        </aside>
+      </div>
+      <p class="page-footnote">Planning tool only · Sample costs shown in AED · Always confirm current fees with the relevant authority.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><span>settle<span class="brand-light">uae</span></span><span>Built to help you plan your next chapter.</span></footer>
+</body>
+</html>
